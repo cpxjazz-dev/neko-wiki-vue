@@ -430,7 +430,7 @@ onBeforeUnmount(() => {
         @pointerup="onCardPointerUp(pic, $event)"
         @click="activeId === pic.id ? (activeId = null) : undefined"
       >
-        <img
+        <img loading="lazy" decoding="async"
           :src="pic.url"
           :alt="pic.description || 'picture'"
           draggable="false"

@@ -96,7 +96,7 @@ const filteredLinks = computed(() => {
         class="squircle-card squircle-card-hover block p-5"
       >
         <div class="flex items-center gap-3.5">
-          <img
+          <img loading="lazy" decoding="async"
             :src="b.avatar"
             :alt="b.name"
             class="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white/80"

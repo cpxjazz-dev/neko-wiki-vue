@@ -2,6 +2,7 @@
 import {
   BookOpen,
   FileUser,
+  Footprints,
   FolderGit2,
   Globe,
   Images,
@@ -18,6 +19,7 @@ const navItems = [
   { to: '/blog', label: '近期文章', icon: BookOpen, match: (p: string) => p.startsWith('/blog') },
   { to: '/projects', label: '我的项目', icon: FolderGit2, match: (p: string) => p === '/projects' },
   { to: '/pictures', label: '图片墙', icon: Images, match: (p: string) => p === '/pictures' },
+  { to: '/diary', label: '散步日记', icon: Footprints, match: (p: string) => p.startsWith('/diary') },
   { to: '/about', label: '关于网站', icon: Smile, match: (p: string) => p === '/about' },
   { to: '/share', label: '推荐分享', icon: Star, match: (p: string) => p === '/share' },
   { to: '/bloggers', label: '优秀博客', icon: Globe, match: (p: string) => p === '/bloggers' },

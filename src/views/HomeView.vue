@@ -171,7 +171,7 @@ async function handleSocialClick(item: SocialLinkItem) {
             </div>
             <div class="flex items-center gap-3">
               <img
-                :src="latestPost.cover"
+                :src="latestPost.cover" loading="lazy" decoding="async"
                 :alt="latestPost.title"
                 class="h-12 w-12 shrink-0 rounded-2xl object-cover ring-2 ring-white/80"
               />
@@ -197,7 +197,7 @@ async function handleSocialClick(item: SocialLinkItem) {
             class="squircle-card squircle-card-hover group relative block overflow-hidden p-2"
           >
             <img
-              :src="siteConfig.wallArtUrl"
+              :src="siteConfig.wallArtUrl" loading="lazy" decoding="async"
               alt="wall art"
               class="h-40 w-full rounded-[20px] object-cover transition duration-300 group-hover:scale-[1.03]"
             />

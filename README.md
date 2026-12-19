@@ -17,6 +17,17 @@ npm run build
 
 构建产物输出至 `dist/` 目录。
 
+## 媒体与散步日记
+
+- 图片/音频不在仓库里：站点图片、背景音乐、散步日记照片都放在对象存储，
+  页面通过 `/media/<key>` 按需请求（滚动到/点播放才加载，`loading="lazy"`），
+  Worker 支持 Range（音频拖动）与长缓存。后端优先 R2 桶 `neko-wiki-media`，
+  账号未开通 R2 时自动退到同名 KV，开通后迁移对象并带上 R2 binding 即可。
+- 散步日记在 `/diary`（列表）与 `/diary/:slug`（详情），数据在
+  `src/data/diary.json`，照片 key 为 `diary/<slug>/NN.jpg`。
+- 背景音乐是全局单例播放器（`src/stores/musicStore.ts` + App 根部 audio），
+  路由切换不断歌，非首页有悬浮小播放器。
+
 ## 部署到 Cloudflare
 
 ### 方式一：Cloudflare Pages（推荐，连接 Git 自动部署）

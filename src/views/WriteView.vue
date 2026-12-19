@@ -13,7 +13,7 @@ const slug = ref('')
 const summary = ref('')
 const category = ref('Rust & 嵌入式')
 const tagsInput = ref('Rust, ESP32')
-const cover = ref('/images/covers/esp32-rust.jpg')
+const cover = ref('/media/images/covers/esp32-rust.jpg')
 const showPreview = ref(true)
 
 const content = ref(`## 开始记录
@@ -28,9 +28,9 @@ fn main() {
 `)
 
 const coverPresets = [
-  { label: 'Rust · ESP32', url: '/images/covers/esp32-rust.jpg' },
-  { label: 'Go · Python', url: '/images/covers/go-python.jpg' },
-  { label: '桌面手账', url: '/images/wall-art.jpg' },
+  { label: 'Rust · ESP32', url: '/media/images/covers/esp32-rust.jpg' },
+  { label: 'Go · Python', url: '/media/images/covers/go-python.jpg' },
+  { label: '桌面手账', url: '/media/images/wall-art.jpg' },
 ]
 
 const rendered = computed(() => renderMarkdownWithToc(content.value))

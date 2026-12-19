@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Deploy neko-wiki-vue to Cloudflare Workers via API.
+
+- Media (images/audio/diary photos) -> R2 bucket if R2 is enabled on the
+  account, otherwise KV namespace (same /media/ route either way).
+- Static site (dist/) -> Workers Static Assets (upload-session flow).
+- Worker (worker/index.js) with ASSETS + MEDIA/MEDIA_KV bindings.
+
+Auth: CLOUDFLARE_API_TOKEN env, or Muse custom.cloudflare surrogate.
+Usage: python3 scripts/deploy_cf.py [media_dir]   (default /tmp/r2-media)
+"""
+import base64, hashlib, json, mimetypes, os, pathlib, sys, urllib.error, urllib.parse, urllib.request, uuid
+
+ACCOUNT = "7efb390a1d2ebb3051894a86a6e18210"
+SCRIPT = "neko-wiki-vue"
+BUCKET = "neko-wiki-media"
+KV_TITLE = "neko-wiki-media"
+BASE = "https://api.cloudflare.com/client/v4"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+try:
+    from dynamic_credentials import add_surrogate_to_request
+except Exception:
+    add_surrogate_to_request = None
+
+def req(method, path, body=None, ctype=None, auth="token"):
+    r = urllib.request.Request(BASE + path, data=body, method=method)
+    if ctype: r.add_header("Content-Type", ctype)
+    if auth == "token":
+        tok = os.environ.get("CLOUDFLARE_API_TOKEN")
+        if tok: r.add_header("Authorization", f"Bearer {tok}")
+        elif add_surrogate_to_request: add_surrogate_to_request(r, "custom.cloudflare", allowed_hosts=["api.cloudflare.com"])
+    elif auth:  # jwt string
+        r.add_header("Authorization", f"Bearer {auth}")
+    try:
+        with urllib.request.urlopen(r, timeout=120) as resp:
+            raw = resp.read()
+            return resp.status, json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        try: return e.code, json.loads(raw)
+        except Exception: return e.code, {"raw": raw[:500].decode("utf-8", "replace")}
+
+def multipart(parts):
+    """parts: list of (name, filename_or_None, content_type, bytes)"""
+    boundary = "----cf" + uuid.uuid4().hex
+    out = b""
+    for name, filename, ctype, data in parts:
+        out += f"--{boundary}\r\n".encode()
+        disp = f'Content-Disposition: form-data; name="{name}"'
+        if filename: disp += f'; filename="{filename}"'
+        out += (disp + "\r\n").encode()
+        if ctype: out += f"Content-Type: {ctype}\r\n".encode()
+        out += b"\r\n" + data + b"\r\n"
+    out += f"--{boundary}--\r\n".encode()
+    return out, f"multipart/form-data; boundary={boundary}"
+
+def ensure_media_backend():
+    status, data = req("GET", f"/accounts/{ACCOUNT}/r2/buckets")
+    if status == 200:
+        names = [b["name"] for b in data["result"]["buckets"]]
+        if BUCKET not in names:
+            s, d = req("POST", f"/accounts/{ACCOUNT}/r2/buckets", json.dumps({"name": BUCKET}).encode(), "application/json")
+            assert s in (200, 201), d
+            print("created R2 bucket", BUCKET)
+        return "r2", None
+    print("R2 not available:", status, data.get("errors"))
+    status, data = req("GET", f"/accounts/{ACCOUNT}/storage/kv/namespaces?per_page=100")
+    assert status == 200, data
+    for ns in data["result"]:
+        if ns["title"] == KV_TITLE:
+            return "kv", ns["id"]
+    s, d = req("POST", f"/accounts/{ACCOUNT}/storage/kv/namespaces", json.dumps({"title": KV_TITLE}).encode(), "application/json")
+    assert s in (200, 201), d
+    print("created KV namespace", d["result"]["id"])
+    return "kv", d["result"]["id"]
+
+def upload_media(backend, ns_id, media_dir):
+    files = sorted(p for p in pathlib.Path(media_dir).rglob("*") if p.is_file())
+    print(f"uploading {len(files)} media objects via {backend}")
+    for i, p in enumerate(files, 1):
+        key = p.relative_to(media_dir).as_posix()
+        data = p.read_bytes()
+        ctype = mimetypes.guess_type(key)[0] or "application/octet-stream"
+        if backend == "r2":
+            path = f"/accounts/{ACCOUNT}/r2/buckets/{BUCKET}/objects/{urllib.parse.quote(key)}"
+        else:
+            path = f"/accounts/{ACCOUNT}/storage/kv/namespaces/{ns_id}/values/{urllib.parse.quote(key, safe='')}"
+        s, d = req("PUT", path, data, ctype)
+        assert s in (200, 201), (key, s, d)
+        if i % 50 == 0 or i == len(files): print(f"  {i}/{len(files)}")
+
+def upload_assets():
+    dist = ROOT / "dist"
+    manifest, by_hash = {}, {}
+    for p in sorted(dist.rglob("*")):
+        if not p.is_file(): continue
+        rel = "/" + p.relative_to(dist).as_posix()
+        data = p.read_bytes()
+        h = hashlib.sha256(data).hexdigest()[:32]
+        manifest[rel] = {"hash": h, "size": len(data)}
+        by_hash[h] = (rel, data)
+    s, d = req("POST", f"/accounts/{ACCOUNT}/workers/scripts/{SCRIPT}/assets-upload-session",
+               json.dumps({"manifest": manifest}).encode(), "application/json")
+    assert s == 200, d
+    jwt = d["result"]["jwt"]; buckets = d["result"].get("buckets") or []
+    print(f"assets: {len(manifest)} files, {sum(len(b) for b in buckets)} to upload")
+    completion = jwt
+    for bucket in buckets:
+        parts = []
+        for h in bucket:
+            rel, data = by_hash[h]
+            ctype = mimetypes.guess_type(rel)[0] or "application/octet-stream"
+            parts.append((h, None, ctype, base64.b64encode(data)))
+        body, ctype = multipart(parts)
+        s, d = req("POST", f"/accounts/{ACCOUNT}/workers/assets/upload?base64=true", body, ctype, auth=jwt)
+        assert s in (200, 201), d
+        if d.get("result", {}).get("jwt"): completion = d["result"]["jwt"]
+    return completion
+
+def deploy_worker(backend, ns_id, assets_jwt):
+    bindings = [{"type": "assets", "name": "ASSETS"}]
+    if backend == "r2":
+        bindings.append({"type": "r2_bucket", "name": "MEDIA", "bucket_name": BUCKET})
+    else:
+        bindings.append({"type": "kv_namespace", "name": "MEDIA_KV", "namespace_id": ns_id})
+    metadata = {
+        "main_module": "index.js",
+        "compatibility_date": "2026-12-01",
+        "bindings": bindings,
+        "assets": {"jwt": assets_jwt, "config": {"not_found_handling": "single-page-application"}},
+    }
+    worker = (ROOT / "worker/index.js").read_bytes()
+    body, ctype = multipart([
+        ("metadata", None, "application/json", json.dumps(metadata).encode()),
+        ("index.js", "index.js", "application/javascript+module", worker),
+    ])
+    s, d = req("PUT", f"/accounts/{ACCOUNT}/workers/scripts/{SCRIPT}", body, ctype)
+    assert s == 200, d
+    print("worker deployed")
+    s, d = req("POST", f"/accounts/{ACCOUNT}/workers/scripts/{SCRIPT}/subdomain",
+               json.dumps({"enabled": True}).encode(), "application/json")
+    assert s == 200, d
+    print("workers.dev route enabled")
+
+if __name__ == "__main__":
+    media_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/r2-media"
+    backend, ns_id = ensure_media_backend()
+    print("media backend:", backend, ns_id or BUCKET)
+    if os.path.isdir(media_dir):
+        upload_media(backend, ns_id, media_dir)
+    jwt = upload_assets()
+    deploy_worker(backend, ns_id, jwt)
+    print(f"https://{SCRIPT}.alice8.workers.dev/")

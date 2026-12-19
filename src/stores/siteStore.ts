@@ -51,8 +51,8 @@ export function createDefaultSiteConfig(): SiteConfig {
     userName: 'cpxjazz',
     siteDescription: 'Rust · Go · Python · 嵌入式 · ESP32',
     icpText: 'Hosted on Cloudflare Pages',
-    avatarUrl: '/images/avatar.jpg',
-    wallArtUrl: '/images/wall-art.jpg',
+    avatarUrl: '/media/images/avatar.jpg',
+    wallArtUrl: '/media/images/wall-art.jpg',
     showSeconds: false,
     hideEditBtn: false,
     hatId: 'sakura',
@@ -82,6 +82,11 @@ function loadJson<T>(key: string, fallback: T): T {
 const initialConfig = (() => {
   const defaults = createDefaultSiteConfig()
   const saved = loadJson<Partial<SiteConfig>>(STORAGE_CONFIG_KEY, {})
+// 旧版本地配置里的图片路径迁到 R2 媒体路由
+for (const k of ['avatarUrl', 'wallArtUrl'] as const) {
+  const v = saved[k]
+  if (typeof v === 'string' && v.startsWith('/images/')) saved[k] = '/media' + v
+}
   return {
     ...defaults,
     ...saved,

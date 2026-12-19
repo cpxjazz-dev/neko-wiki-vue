@@ -136,7 +136,7 @@ function formatChineseDate(dateStr: string) {
       <aside class="space-y-4 lg:sticky lg:top-20">
         <!-- Cover Card -->
         <div class="squircle-card overflow-hidden p-3">
-          <img
+          <img loading="lazy" decoding="async"
             :src="post.cover"
             :alt="post.title"
             class="aspect-square w-full rounded-[18px] object-cover"

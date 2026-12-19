@@ -1,116 +1,25 @@
 <script setup lang="ts">
 import { Music, Pause, Play, SkipForward } from 'lucide-vue-next'
-import { computed, onBeforeUnmount, ref } from 'vue'
-import { showToast } from '@/stores/siteStore'
-
-interface Track {
-  title: string
-  artist: string
-  src: string
-}
-
-const tracks: Track[] = [
-  {
-    title: 'Carefree',
-    artist: 'Kevin MacLeod (CC BY 4.0)',
-    src: '/audio/carefree.mp3',
-  },
-  {
-    title: 'Lobby Time',
-    artist: 'Kevin MacLeod (CC BY 4.0)',
-    src: '/audio/lobby-time.mp3',
-  },
-]
-
-const audioRef = ref<HTMLAudioElement | null>(null)
-const trackIdx = ref(0)
-const isPlaying = ref(false)
-const currentTime = ref(0)
-const duration = ref(1)
-
-const currentTrack = computed(() => tracks[trackIdx.value])
-const progressPct = computed(() =>
-  duration.value > 0 ? Math.min(100, (currentTime.value / duration.value) * 100) : 0,
-)
-
-function formatSec(sec: number) {
-  if (!Number.isFinite(sec) || sec < 0) return '0:00'
-  const m = Math.floor(sec / 60)
-  const s = Math.floor(sec % 60)
-  return `${m}:${String(s).padStart(2, '0')}`
-}
-
-async function togglePlay() {
-  const el = audioRef.value
-  if (!el) return
-  if (isPlaying.value) {
-    el.pause()
-    isPlaying.value = false
-    return
-  }
-  try {
-    await el.play()
-    isPlaying.value = true
-  } catch {
-    showToast('浏览器拦截了播放，请再点击一次播放键')
-    isPlaying.value = false
-  }
-}
-
-async function nextTrack() {
-  trackIdx.value = (trackIdx.value + 1) % tracks.length
-  currentTime.value = 0
-  const el = audioRef.value
-  if (!el) return
-  el.load()
-  if (isPlaying.value) {
-    try {
-      await el.play()
-    } catch {
-      isPlaying.value = false
-    }
-  }
-}
-
-function onTimeUpdate() {
-  if (!audioRef.value) return
-  currentTime.value = audioRef.value.currentTime
-}
-
-function onLoadedMetadata() {
-  if (!audioRef.value) return
-  duration.value = audioRef.value.duration || 1
-}
-
-function onEnded() {
-  void nextTrack()
-}
+import {
+  currentTime,
+  currentTrack,
+  formatSec,
+  isPlaying,
+  nextTrack,
+  progressPct,
+  seekRatio,
+  togglePlay,
+} from '@/stores/musicStore'
 
 function seekBar(e: MouseEvent) {
-  const el = audioRef.value
-  if (!el || !duration.value) return
   const target = e.currentTarget as HTMLElement
   const rect = target.getBoundingClientRect()
-  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-  el.currentTime = ratio * duration.value
-  currentTime.value = el.currentTime
+  seekRatio((e.clientX - rect.left) / rect.width)
 }
-
-onBeforeUnmount(() => {
-  audioRef.value?.pause()
-})
 </script>
 
 <template>
   <div class="squircle-card squircle-card-hover flex items-center gap-3 px-4 py-3">
-    <audio
-      ref="audioRef"
-      :src="currentTrack.src"
-      preload="metadata"
-      @timeupdate="onTimeUpdate"
-      @loadedmetadata="onLoadedMetadata"
-      @ended="onEnded"
-    />
 
     <button
       type="button"
