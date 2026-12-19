@@ -224,9 +224,9 @@ function onCardPointerUp(pic: PictureEntry, e: PointerEvent) {
   }
   const elapsed = e.timeStamp - pointerDownTime
   const moved =
-    Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 6
+    Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 10
 
-  if (elapsed <= 220 && !moved) {
+  if (elapsed <= 350 && !moved) {
     noteOffset.value = { x: 0, y: 0 }
     activeId.value = pic.id
     return
@@ -237,6 +237,10 @@ function onCardPointerUp(pic: PictureEntry, e: PointerEvent) {
   } catch {
     // ignore
   }
+}
+
+function onCardPointerCancel(pic: PictureEntry) {
+  if (draggingId.value === pic.id) draggingId.value = null
 }
 
 function onNotePointerDown(e: PointerEvent) {
@@ -345,7 +349,7 @@ onBeforeUnmount(() => {
   <FloatingPillNav />
 
   <!-- Top-right action toolbar (matching reference /pictures) -->
-  <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+  <div class="fixed top-3 right-3 z-40 flex items-center gap-1.5 sm:top-4 sm:right-4 sm:gap-2">
     <button
       type="button"
       title="重新播放图片逐张入场动画"
@@ -353,7 +357,7 @@ onBeforeUnmount(() => {
       @click="replayEntrance"
     >
       <Sparkles class="h-3.5 w-3.5" />
-      <span>重播入场</span>
+      <span class="hidden sm:inline">重播入场</span>
     </button>
 
     <button
@@ -363,7 +367,7 @@ onBeforeUnmount(() => {
       @click="resetPositions"
     >
       <RotateCcw class="h-3.5 w-3.5" />
-      <span>重置</span>
+      <span class="hidden sm:inline">重置</span>
     </button>
 
     <template v-if="isEditMode">
@@ -398,7 +402,7 @@ onBeforeUnmount(() => {
   <main class="relative z-10 h-screen w-screen overflow-hidden select-none">
     <!-- Subtle hint pill at bottom -->
     <div
-      class="squircle-card pointer-events-none fixed bottom-5 left-1/2 z-30 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full! px-4 py-1.5 text-center text-xs whitespace-nowrap text-[var(--color-secondary)]"
+      class="squircle-card pointer-events-none fixed bottom-20 left-1/2 sm:bottom-5 z-30 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full! px-4 py-1.5 text-center text-xs whitespace-nowrap text-[var(--color-secondary)]"
     >
       拖拽摆放 · 点击放大看便签
     </div>
@@ -417,7 +421,7 @@ onBeforeUnmount(() => {
       <div
         v-for="pic in pictures"
         :key="pic.id"
-        class="polaroid-card group absolute origin-center border-white bg-white shadow-xl"
+        class="polaroid-card group absolute origin-center touch-none border-white bg-white shadow-xl select-none [-webkit-touch-callout:none]"
         :class="[
           activeId === pic.id
             ? 'cursor-zoom-out'
@@ -429,13 +433,14 @@ onBeforeUnmount(() => {
         @pointerdown="onCardPointerDown(pic, $event)"
         @pointermove="onCardPointerMove(pic, $event)"
         @pointerup="onCardPointerUp(pic, $event)"
+        @pointercancel="onCardPointerCancel(pic)"
         @click="activeId === pic.id ? (activeId = null) : undefined"
       >
         <img loading="lazy" decoding="async"
           :src="pic.url"
           :alt="pic.description || 'picture'"
           draggable="false"
-          class="h-full w-full object-cover select-none"
+          class="pointer-events-none h-full w-full object-cover select-none"
           @load="onImgLoad(pic.id, $event)"
         />
 
@@ -456,7 +461,7 @@ onBeforeUnmount(() => {
     <Transition name="note-pop">
       <div
         v-if="activePicture && activePicture.description"
-        class="fixed z-[10000] min-h-[140px] w-[215px] cursor-move rounded-md p-5 shadow-lg"
+        class="fixed z-[10000] min-h-[140px] w-[215px] cursor-move touch-none rounded-md p-5 shadow-lg select-none"
         :style="{
           backgroundColor: NOTE_COLORS[activeIndex % NOTE_COLORS.length],
           right: isMobile ? '16px' : `${Math.max(24, centerX / 3)}px`,
@@ -466,6 +471,7 @@ onBeforeUnmount(() => {
         @pointerdown="onNotePointerDown"
         @pointermove="onNotePointerMove"
         @pointerup="onNotePointerUp"
+        @pointercancel="onNotePointerUp"
       >
         <div class="mb-2 font-mono-code text-[11px] text-[#7f6a70]">
           {{ formatDate(activePicture.uploadedAt) }}

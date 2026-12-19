@@ -5,7 +5,7 @@ import { currentTrack, isPlaying, nextTrack, togglePlay } from '@/stores/musicSt
 
 <template>
   <div
-    class="squircle-card fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full! py-1.5 pr-2 pl-3"
+    class="squircle-card fixed right-3 bottom-20 sm:right-4 sm:bottom-4 z-40 flex items-center gap-2 rounded-full! py-1.5 pr-2 pl-3"
     title="背景音乐（跨页面连续播放）"
   >
     <span

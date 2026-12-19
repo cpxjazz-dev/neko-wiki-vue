@@ -31,7 +31,7 @@ const navItems = [
 <template>
   <nav
     aria-label="主导航"
-    class="squircle-card fixed top-3 left-3 z-40 flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full! px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:top-4 sm:left-4 sm:gap-1.5 sm:px-2.5"
+    class="squircle-card fixed bottom-3 left-1/2 z-40 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-full! px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:top-4 sm:bottom-auto sm:left-4 sm:translate-x-0 sm:gap-1.5 sm:px-2.5"
   >
     <RouterLink
       to="/"
@@ -60,7 +60,7 @@ const navItems = [
     >
       <component :is="item.icon" class="h-4 w-4" />
       <span
-        class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[var(--color-primary)] px-2 py-0.5 text-[11px] text-white opacity-0 shadow transition group-hover:opacity-100"
+        class="pointer-events-none absolute bottom-10 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-[var(--color-primary)] px-2 py-0.5 text-[11px] text-white opacity-0 shadow transition group-hover:opacity-100 sm:top-10 sm:bottom-auto sm:block"
       >
         {{ item.label }}
       </span>
