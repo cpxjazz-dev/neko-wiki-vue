@@ -44,7 +44,6 @@ let dragStartX = 0
 let dragStartY = 0
 let dragOrigOffsetX = 0
 let dragOrigOffsetY = 0
-let pointerDownTime = 0
 
 // Natural aspect sizes
 const naturalSizes = ref<Record<string, { w: number; h: number }>>({})
@@ -196,7 +195,6 @@ function onCardPointerDown(pic: PictureEntry, e: PointerEvent) {
   e.preventDefault()
   topZ += 1
   zMap.value[pic.id] = topZ
-  pointerDownTime = e.timeStamp
   draggingId.value = pic.id
   dragStartX = e.clientX
   dragStartY = e.clientY
@@ -222,11 +220,11 @@ function onCardPointerUp(pic: PictureEntry, e: PointerEvent) {
   } catch {
     // ignore
   }
-  const elapsed = e.timeStamp - pointerDownTime
   const moved =
-    Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 10
+    Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 12
 
-  if (elapsed <= 350 && !moved) {
+  // 点按判定只看位移不看时长：手指按久一点也算点，之前 350ms 上限导致时灵时不灵
+  if (!moved) {
     noteOffset.value = { x: 0, y: 0 }
     activeId.value = pic.id
     return
