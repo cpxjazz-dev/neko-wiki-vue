@@ -4,10 +4,20 @@
 // 存储后端优先 R2（binding MEDIA）；账号未开通 R2 时自动退到 KV（binding MEDIA_KV），
 // 开通 R2 后把对象迁过去、部署时带上 R2 binding 即可，代码不用改。
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     if (url.pathname.startsWith('/media/')) {
-      return serveMedia(request, env, decodeURIComponent(url.pathname.slice('/media/'.length)))
+      // 边缘缓存挡在 KV 前面：同一张图同一节点只读一次 KV，
+      // 之后走 Cache API，省 KV 读额度也更快。Range 请求不进缓存。
+      const cache = caches.default
+      const cacheable = request.method === 'GET' && !request.headers.get('range')
+      if (cacheable) {
+        const hit = await cache.match(request)
+        if (hit) return hit
+      }
+      const resp = await serveMedia(request, env, decodeURIComponent(url.pathname.slice('/media/'.length)))
+      if (cacheable && resp.status === 200) ctx.waitUntil(cache.put(request, resp.clone()))
+      return resp
     }
     return env.ASSETS.fetch(request)
   },
