@@ -1,0 +1,42 @@
+# cpxjazz (Vue 3 + Vite + Cloudflare)
+
+暖杏樱粉 Bento 风格个人 Wiki / 博客与硬件手记站点，基于 **Vue 3 + TypeScript + Vite + Tailwind CSS v4** 构建，集成与参考站同款 **Chino Live2D** 看板娘，开箱适配 **Cloudflare Pages / Cloudflare Workers Static Assets** 部署。
+
+## 本地开发
+
+```bash
+npm install
+npm run dev
+```
+
+## 生产构建
+
+```bash
+npm run build
+```
+
+构建产物输出至 `dist/` 目录。
+
+## 部署到 Cloudflare
+
+### 方式一：Cloudflare Pages（推荐，连接 Git 自动部署）
+1. 将代码推送到 GitHub / GitLab。
+2. 在 Cloudflare Dashboard -> **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**。
+3. 构建命令填写：`npm run build`
+4. 构建输出目录填写：`dist`
+5. `public/_redirects` 已包含 `/* /index.html 200`，支持 Vue Router History 模式刷新不 404。
+
+### 方式二：Cloudflare Workers Static Assets（命令行一键部署）
+项目根目录已包含 `wrangler.jsonc`（配置了 `not_found_handling: "single-page-application"`）：
+
+```bash
+npx wrangler login
+npm run deploy:cf
+```
+
+## 音频署名（CC BY 4.0）
+
+内置背景音乐来自 Kevin MacLeod ([incompetech.com](https://incompetech.com))，遵循 Creative Commons: By Attribution 4.0 License：
+- *Carefree* — Kevin MacLeod
+- *Lobby Time* — Kevin MacLeod
+

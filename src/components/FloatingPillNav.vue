@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import {
+  BookOpen,
+  FileUser,
+  FolderGit2,
+  Globe,
+  Images,
+  Smile,
+  Sparkles,
+  Star,
+} from 'lucide-vue-next'
+import { useRoute } from 'vue-router'
+import { siteConfig } from '@/stores/siteStore'
+
+const route = useRoute()
+
+const navItems = [
+  { to: '/blog', label: '近期文章', icon: BookOpen, match: (p: string) => p.startsWith('/blog') },
+  { to: '/projects', label: '我的项目', icon: FolderGit2, match: (p: string) => p === '/projects' },
+  { to: '/pictures', label: '图片墙', icon: Images, match: (p: string) => p === '/pictures' },
+  { to: '/about', label: '关于网站', icon: Smile, match: (p: string) => p === '/about' },
+  { to: '/share', label: '推荐分享', icon: Star, match: (p: string) => p === '/share' },
+  { to: '/bloggers', label: '优秀博客', icon: Globe, match: (p: string) => p === '/bloggers' },
+  { to: '/prof', label: '个人履历', icon: FileUser, match: (p: string) => p === '/prof' },
+  { to: '/live2d', label: '看板娘', icon: Sparkles, match: (p: string) => p === '/live2d' },
+]
+</script>
+
+<template>
+  <nav
+    aria-label="主导航"
+    class="squircle-card fixed top-4 left-4 z-40 flex items-center gap-1.5 rounded-full! px-2.5 py-1.5"
+  >
+    <RouterLink
+      to="/"
+      title="返回首页"
+      class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ring-2 ring-white/80 transition hover:scale-105"
+    >
+      <img :src="siteConfig.avatarUrl" alt="avatar" class="h-full w-full object-cover" />
+    </RouterLink>
+
+    <RouterLink
+      v-for="item in navItems"
+      :key="item.to"
+      :to="item.to"
+      :title="item.label"
+      class="group relative flex h-8 w-8 items-center justify-center rounded-full transition"
+      :class="
+        item.match(route.path)
+          ? 'text-white shadow-sm'
+          : 'text-[var(--color-secondary)] hover:bg-white/60 hover:text-[var(--color-primary)]'
+      "
+      :style="
+        item.match(route.path)
+          ? { backgroundColor: 'var(--color-brand)' }
+          : undefined
+      "
+    >
+      <component :is="item.icon" class="h-4 w-4" />
+      <span
+        class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[var(--color-primary)] px-2 py-0.5 text-[11px] text-white opacity-0 shadow transition group-hover:opacity-100"
+      >
+        {{ item.label }}
+      </span>
+    </RouterLink>
+  </nav>
+</template>
