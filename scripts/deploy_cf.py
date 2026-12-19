@@ -115,7 +115,7 @@ def upload_assets():
             parts.append((h, None, ctype, base64.b64encode(data)))
         body, ctype = multipart(parts)
         s, d = req("POST", f"/accounts/{ACCOUNT}/workers/assets/upload?base64=true", body, ctype, auth=jwt)
-        assert s in (200, 201), d
+        assert 200 <= s < 300, (s, d)
         if d.get("result", {}).get("jwt"): completion = d["result"]["jwt"]
     return completion
 
@@ -148,7 +148,7 @@ if __name__ == "__main__":
     media_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/r2-media"
     backend, ns_id = ensure_media_backend()
     print("media backend:", backend, ns_id or BUCKET)
-    if os.path.isdir(media_dir):
+    if os.path.isdir(media_dir) and not os.environ.get("SKIP_MEDIA"):
         upload_media(backend, ns_id, media_dir)
     jwt = upload_assets()
     deploy_worker(backend, ns_id, jwt)
