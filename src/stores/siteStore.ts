@@ -60,10 +60,9 @@ export function createDefaultSiteConfig(): SiteConfig {
     activePresetId: THEME_PRESETS[0].id,
     colors: { ...THEME_PRESETS[0].colors },
     socialLinks: [
-      { id: 'gh', name: 'GitHub', url: 'https://github.com', type: 'github' },
-      { id: 'bili', name: 'Bilibili', url: 'https://www.bilibili.com', type: 'bilibili' },
-      { id: 'xhs', name: '小红书', url: 'https://www.xiaohongshu.com', type: 'xiaohongshu' },
-      { id: 'mail', name: 'Email', url: 'hello@cpxjazz.dev', type: 'email' },
+      { id: 'gh', name: 'GitHub', url: 'https://github.com/cpxjazz-dev', type: 'github' },
+      { id: 'ins', name: 'Instagram', url: 'https://www.instagram.com/cpxjazz771/', type: 'instagram' },
+      { id: 'mail', name: 'Email', url: 'mailto:xuc57149@outlook.com', type: 'email' },
     ],
     cardLayouts: createDefaultCardLayouts(),
   }
@@ -82,6 +81,8 @@ function loadJson<T>(key: string, fallback: T): T {
 const initialConfig = (() => {
   const defaults = createDefaultSiteConfig()
   const saved = loadJson<Partial<SiteConfig>>(STORAGE_CONFIG_KEY, {})
+// 旧版本地配置里的占位社交链接换成真实账号
+if (Array.isArray(saved.socialLinks)) delete saved.socialLinks
 // 旧版本地配置里的图片路径迁到 R2 媒体路由
 for (const k of ['avatarUrl', 'wallArtUrl'] as const) {
   const v = saved[k]

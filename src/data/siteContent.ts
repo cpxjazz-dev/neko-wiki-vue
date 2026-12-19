@@ -81,84 +81,83 @@ export const THEME_PRESETS: ThemePreset[] = [
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: 'esp32-embassy-node',
-    name: 'esp32-embassy-node',
+    id: 'botkeep-relay',
+    name: 'botkeep-relay',
     year: '2026',
-    tags: ['Rust', 'ESP32-S3', 'Embassy'],
-    description: '基于 no_std Rust + Embassy 的低功耗异步传感器节点，支持 Wi-Fi 自动重连与 MQTT 上报。',
-    iconText: 'RS',
-    iconBg: 'linear-gradient(135deg, #ffd1dc, #ffd6b0)',
-    github: 'https://github.com/rust-embedded',
-    website: '/blog/esp32-s3-rust-embassy',
-  },
-  {
-    id: 'go-mqtt-bridge',
-    name: 'go-mqtt-bridge',
-    year: '2026',
-    tags: ['Go', 'MQTT', 'SQLite'],
-    description: '轻量级物联网遥测网关，内置有界背压队列、批量落库与 Prometheus 指标导出。',
+    tags: ['Go', 'net/http', 'Neon'],
+    description: '轻量消息中转服务：HTTP POST 转发到 QQ/钉钉，附博客与私有相册。Go 标准库为主，数据在 Neon Postgres + 对象存储，常驻免费档小机。',
     iconText: 'GO',
     iconBg: 'linear-gradient(135deg, #d0f0fd, #ffe4e1)',
-    github: 'https://github.com/golang',
-    website: '/blog/go-mqtt-iot-gateway',
+    github: 'https://github.com/cpxjazz-dev/botkeep-relay',
   },
   {
-    id: 'py-mpy-ota',
-    name: 'mpy-lan-ota',
-    year: '2025',
-    tags: ['Python', 'FastAPI', 'ESP32'],
-    description: '局域网 MicroPython OTA 固件热更新工具，支持文件热监听与 SHA256 校验原子替换。',
-    iconText: 'PY',
-    iconBg: 'linear-gradient(135deg, #fff1c9, #ffd1dc)',
-    github: 'https://github.com/micropython',
-    website: '/blog/python-esp32-micropython-ota',
-  },
-  {
-    id: 'serial-fast-pyo3',
-    name: 'serial-fast',
+    id: 'esp32-pir-template',
+    name: 'esp32-pir-template',
     year: '2026',
-    tags: ['Rust', 'PyO3', 'Python'],
-    description: '用 Rust 编写的 Python 原生串口二进制协议帧解析库，921600 波特率录波解析提速 20x。',
+    tags: ['Rust', 'ESP32-C3', 'no_std'],
+    description: 'ESP32-C3 + HC-SR501 人体感应通知：Rust no_std 固件，Wi-Fi 上报 UDP/TCP/ntfy 三种传输，触发即推手机。',
+    iconText: 'RS',
+    iconBg: 'linear-gradient(135deg, #ffd1dc, #ffd6b0)',
+    github: 'https://github.com/cpxjazz-dev/esp32-pir-template',
+  },
+  {
+    id: 'workers-ntfy',
+    name: 'workers-ntfy + 健康监控',
+    year: '2026',
+    tags: ['Cloudflare Workers', 'Durable Objects'],
+    description: '自研 ntfy 兼容推送子集跑在 Workers 上（WebSocket 订阅、断线补消息），健康监控每 5 分钟巡检各服务、异常推手机。',
+    iconText: '☁️',
+    iconBg: 'linear-gradient(135deg, #ffe8d6, #ffd1dc)',
+  },
+  {
+    id: 'smoltcp-http-client',
+    name: 'smoltcp-http-client',
+    year: '2026',
+    tags: ['Rust', 'no_std', 'TLS'],
+    description: '基于裸 smoltcp 的 no_std HTTP/HTTPS 客户端，给 ESP32-C3 这类小内存设备用的阻塞式实现。',
     iconText: '🦀',
     iconBg: 'linear-gradient(135deg, #ffe0cc, #ffd6e0)',
-    website: '/blog/rust-python-pyo3-serial',
+    github: 'https://github.com/cpxjazz-dev/smoltcp-http-client',
   },
   {
-    id: 'esp32-sakura-tv',
-    name: 'esp32-sakura-tv',
-    year: '2025',
-    tags: ['ESP32-C3', 'LVGL', 'C/Rust'],
-    description: '1.69 寸 ST7789 圆角彩屏桌面电子小猫摆件，支持 SPI DMA 60fps 颜文字表情与番茄钟。',
-    iconText: '🐱',
+    id: 'kaggle-wallpaper',
+    name: 'AI 壁纸流水线',
+    year: '2026',
+    tags: ['Python', 'Kaggle', 'Instagram'],
+    description: '每天用 Kaggle 免费 GPU 跑 Animagine 出 20 组三屏壁纸（手机/电脑/iPad），自动筛图、发 Instagram、原图存 Drive 私聊分享。',
+    iconText: '🌸',
     iconBg: 'linear-gradient(135deg, #ffd6e8, #fff0d6)',
-    website: '/blog/esp32-c3-lvgl-pet',
+    website: 'https://www.instagram.com/cpxjazz771/',
   },
   {
-    id: 'go-edge-kv',
-    name: 'go-edge-kv',
-    year: '2025',
-    tags: ['Go', 'Bitcask', 'Edge'],
-    description: '面向嵌入式网关的 Append-only 持久化键值存储引擎，支持断电恢复与冷启动压缩。',
-    iconText: 'KV',
-    iconBg: 'linear-gradient(135deg, #e0f2fe, #fce7f3)',
-  },
-  {
-    id: 'esp32-pinmap-cli',
-    name: 'esp32-pinmap-cli',
-    year: '2024',
-    tags: ['Python', 'CLI', 'Hardware'],
-    description: '终端快速查询 ESP32 / S3 / C3 引脚复用、Strapping 引脚与 ADC 通道冲突提示的小工具。',
+    id: 'stm32-blink-template',
+    name: 'stm32-blink-template',
+    year: '2026',
+    tags: ['Rust', 'STM32', 'Embassy'],
+    description: 'STM32 Blue Pill（F103C8）的 Rust Embassy no_std 点灯模板，ST-Link 烧录，PC13 板载 LED。',
     iconText: '⚡',
     iconBg: 'linear-gradient(135deg, #fef3c7, #ffd1dc)',
+    github: 'https://github.com/cpxjazz-dev/stm32-blink-template',
   },
   {
-    id: 'cpxjazz-wiki',
-    name: 'cpxjazz-wiki',
+    id: 'esp-nostd-translation',
+    name: 'esp-nostd-crates-translation',
+    year: '2026',
+    tags: ['Rust', 'ESP32-C3', '文档'],
+    description: 'ESP32-C3 Rust no_std 生态 crate 文档中文翻译与速查：esp-hal、esp-radio、embassy-net 等，附验证过的示例索引。',
+    iconText: '📚',
+    iconBg: 'linear-gradient(135deg, #e0f2fe, #fce7f3)',
+    github: 'https://github.com/cpxjazz-dev/esp-nostd-crates-translation',
+  },
+  {
+    id: 'neko-wiki-vue',
+    name: 'neko-wiki-vue（本站）',
     year: '2026',
     tags: ['Vue 3', 'Vite', 'Cloudflare'],
-    description: '暖杏樱粉 Bento 风格个人数字花园，集成 Chino Live2D 看板娘、图片画廊与 WebP 工具箱。',
-    iconText: '🌸',
+    description: '暖杏樱粉 Bento 个人站：散步日记、图片墙、跨页面背景音乐，媒体走对象存储按需加载，部署在 Workers。',
+    iconText: '🐱',
     iconBg: 'linear-gradient(135deg, #ffd1dc, #ffd9b3)',
+    github: 'https://github.com/cpxjazz-dev/neko-wiki-vue',
     website: '/',
   },
 ]
@@ -381,60 +380,68 @@ export const PROFILE_SECTIONS: Record<string, TimelineEntry[]> = {
   'Open Source': [
     {
       period: 'Active',
-      title: 'Rust · Go · Python · Embedded Maker',
-      description: '专注于嵌入式边缘计算节点与全栈工具链开发，喜欢把硬件折腾过程整理成结构化 Wiki。',
-      tags: ['Rust', 'Go', 'Python', 'ESP32'],
+      title: 'cpxjazz · Python / Go / Rust',
+      description: 'Web 开发出身，喜欢 Python、Go、Rust：后端与微服务用 Go，嵌入式与极致性能用 Rust，脚本和流水线用 Python。前端是短板，所以这个站的视觉特效是边学边抄的。',
+      tags: ['Python', 'Go', 'Rust', 'ESP32'],
     },
   ],
   Stack: [
     {
-      period: 'Embedded',
-      title: 'Rust (no_std / Embassy) & C/C++ on ESP32',
-      subtitle: 'ESP32-S3 / ESP32-C3 / STM32',
-      description: '熟悉 I2C、SPI DMA、UART 录波协议、Wi-Fi/BLE 低功耗休眠及 ST7789/LVGL 屏幕驱动开发。',
-    },
-    {
       period: 'Backend',
-      title: 'Go 高并发网关 & 物联网协议服务',
-      subtitle: 'MQTT · WebSocket · SQLite · Prometheus',
-      description: '擅长使用 Go 编写轻量级边缘服务、有界并发缓冲队列与单二进制可观测服务。',
+      title: 'Go 后端与 Web 微服务',
+      subtitle: 'net/http · Gin 本地练手',
+      description: '常驻服务以 Go 标准库为主（消息中转、博客、相册一个二进制），Gin 在本地练，攒到合适资源再做大项目。',
     },
     {
-      period: 'Automation',
-      title: 'Python 自动化工具 & PyO3 混合扩展',
-      subtitle: 'FastAPI · MicroPython · Maturin',
-      description: '编写 OTA 分发平台、串口信号分析与数据可视化工具，热点解析模块下沉至 Rust。',
+      period: 'Embedded',
+      title: 'Rust no_std · ESP32-C3',
+      subtitle: 'esp-hal · Embassy · smoltcp',
+      description: '正在学 Rust 嵌入式：PIR 感应通知、裸 smoltcp 的 HTTP/HTTPS 客户端、STM32 Embassy 模板。看好 Rust 的未来，尽管它很难学。',
+    },
+    {
+      period: 'Cloud',
+      title: '免费档基础设施',
+      subtitle: 'Cloudflare Workers · Neon · Kaggle',
+      description: '拿大企业的免费羊毛跑真东西：Workers 做计算与推送、Neon 做数据层（与计算分开一家）、Kaggle 免费 GPU/TPU 跑出图与写小说。小厂免费档只当备用和玩具。',
     },
   ],
   Hardware: [
     {
       period: '2026',
-      title: 'ESP32-S3 异步环境监测与墨水屏终端',
-      description: '从原理图选型、4.7kΩ 上拉电阻调试到 Embassy 异步上报全链路实现。',
+      title: 'ESP32-C3 PIR 人体感应通知',
+      description: 'HC-SR501 触发后板子直连自研 Workers 版 ntfy 推手机，TLS 根证书、DNS 缓存都已就位，等下一次烧录真机验证。',
     },
     {
-      period: '2025',
-      title: 'ESP32-C3 桌面电子小猫摆件',
-      description: 'SPI 40MHz DMA 双缓冲刷新，支持亮度自适应与局域网时间天气同步。',
+      period: 'Someday',
+      title: '自己的小主机',
+      description: '以后想买一台自己的小主机（双 2.5G 旁路由方向），还没定、没买。免费档先折腾着，不为想象中的流量付费。',
     },
   ],
   Notes: [
     {
-      period: 'Wiki',
-      title: '嵌入式踩坑与系统设计手记',
-      description: '记录 Brownout 电源抖动、I2C 锁死恢复、Go vs Rust 内存基准测试等一线实践。',
-      link: '/blog',
+      period: 'Diary',
+      title: '散步日记',
+      description: '用街景和风景照片在世界各地散步：小樽、布拉格、五渔村、冰岛……风景优先，慢慢走，写进日记。',
+      link: '/diary',
+    },
+    {
+      period: 'Daily',
+      title: '每日壁纸与跳舞视频',
+      description: 'Instagram @cpxjazz771 每天发 AI 壁纸组和亚丝娜跳舞 Reel，高清原图私聊拿，交个朋友。',
+      link: 'https://www.instagram.com/cpxjazz771/',
     },
   ],
 }
 
-export const ABOUT_MARKDOWN = `# Hi! ✨ Welcome to my digital garden
+export const ABOUT_MARKDOWN = `# Hi，我是 cpxjazz ✨
 
-- 🌱 喜欢折腾 **Rust / Go / Python** 与 **ESP32 嵌入式硬件**，偶尔写点 Vue 小页面。
-- 🔧 日常在写 \`no_std\` 异步固件、轻量级 Go 物联网网关，以及提高效率的 Python 小脚本。
-- 🌸 偏爱温暖治愈的暖杏樱粉配色，主页头像里藏了一只 **Chino Live2D 看板娘**（点头像就能见她！）。
-- 🚀 全站基于 **Vue 3 + Vite + Tailwind CSS** 纯静态构建，直接部署在 **Cloudflare** 边缘节点。
+- 🐍 喜欢 **Python / Go / Rust**：后端微服务用 Go，嵌入式用 Rust，脚本流水线用 Python。不太喜欢 C/C++（包管理、编译器、标准太乱）和 Java（太繁重）。
+- 🔌 正在学 **Rust + ESP32-C3 no_std** 嵌入式，做了人体感应通知、smoltcp HTTP 客户端这些小东西。
+- ☁️ 喜欢拿大企业的免费档跑真服务：**Cloudflare Workers** 做计算和推送、**Neon** 做数据层、**Kaggle** 免费 GPU 每天出 AI 壁纸。原则是没实际项目不付费，额度真卡住了再升级。
+- 🚶 有一本[散步日记](/diary)：用街景和风景照片在世界各地散步，小樽、布拉格、五渔村、冰岛黄金圈……风景优先，慢慢走。
+- 🌸 这个站是暖杏樱粉 Bento 风，Vue 3 + Vite 构建、部署在 Workers，图片音频走对象存储按需加载，背景音乐切页面不断歌。
+- 📷 Instagram **[@cpxjazz771](https://www.instagram.com/cpxjazz771/)** 每天发壁纸和跳舞视频，高清原图私聊拿。
 
-> "Keep tinkering, keep documenting — 把每一次焊板子和修 Bug 的过程都温柔地留下来。"
+> 判断一件事的标准之一：钱最后流向谁。保护人民与未来的支持，为私人口袋谋利的免谈。
 
-如果你也喜欢嵌入式、Rust/Go 或小巧的桌面硬件玩具，欢迎通过首页邮箱或 GitHub 联系我～`
+GitHub 在 [cpxjazz-dev](https://github.com/cpxjazz-dev)，欢迎来逛～`

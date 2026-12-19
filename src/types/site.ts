@@ -47,7 +47,7 @@ export interface SocialLinkItem {
   id: string
   name: string
   url: string
-  type: 'github' | 'bilibili' | 'xiaohongshu' | 'email' | 'link'
+  type: 'github' | 'bilibili' | 'xiaohongshu' | 'instagram' | 'email' | 'link'
 }
 
 export interface SiteConfig {

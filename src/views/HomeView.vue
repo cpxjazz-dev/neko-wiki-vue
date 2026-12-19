@@ -4,6 +4,7 @@ import {
   Check,
   FolderGit2,
   Github,
+  Instagram,
   Globe,
   Grid3x3,
   Images,
@@ -279,6 +280,10 @@ async function handleSocialClick(item: SocialLinkItem) {
               >
                 小红书
               </span>
+              <Instagram
+                v-else-if="item.type === 'instagram'"
+                class="h-5 w-5 text-[#e1306c]"
+              />
               <Mail
                 v-else-if="item.type === 'email'"
                 class="h-5 w-5"
