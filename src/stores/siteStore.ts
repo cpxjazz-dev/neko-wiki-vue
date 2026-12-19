@@ -82,7 +82,8 @@ const initialConfig = (() => {
   const defaults = createDefaultSiteConfig()
   const saved = loadJson<Partial<SiteConfig>>(STORAGE_CONFIG_KEY, {})
 // 旧版本地配置里的占位社交链接换成真实账号
-if (Array.isArray(saved.socialLinks)) delete saved.socialLinks
+if (saved.socialLinks?.some((l) => l.url === 'https://github.com' || l.url.includes('cpxjazz.dev')))
+    delete saved.socialLinks
 // 旧版本地配置里的图片路径迁到 R2 媒体路由
 for (const k of ['avatarUrl', 'wallArtUrl'] as const) {
   const v = saved[k]
