@@ -1,16 +1,26 @@
 <script setup lang="ts">
 import { ArrowLeft, Footprints } from 'lucide-vue-next'
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import FloatingPillNav from '@/components/FloatingPillNav.vue'
-import { DIARY_ENTRIES } from '@/data/diary'
+import { DIARY_INDEX, loadDiaryEntry, type DiaryEntry } from '@/data/diary'
 
 const route = useRoute()
-const entry = computed(() => DIARY_ENTRIES.find((e) => e.slug === route.params.slug))
-const idx = computed(() => DIARY_ENTRIES.findIndex((e) => e.slug === route.params.slug))
-const newer = computed(() => (idx.value > 0 ? DIARY_ENTRIES[idx.value - 1] : null))
+const entry = ref<DiaryEntry | null>(null)
+const loaded = ref(false)
+watch(
+  () => route.params.slug,
+  async (slug) => {
+    loaded.value = false
+    entry.value = await loadDiaryEntry(String(slug))
+    loaded.value = true
+  },
+  { immediate: true },
+)
+const idx = computed(() => DIARY_INDEX.findIndex((e) => e.slug === route.params.slug))
+const newer = computed(() => (idx.value > 0 ? DIARY_INDEX[idx.value - 1] : null))
 const older = computed(() =>
-  idx.value >= 0 && idx.value < DIARY_ENTRIES.length - 1 ? DIARY_ENTRIES[idx.value + 1] : null,
+  idx.value >= 0 && idx.value < DIARY_INDEX.length - 1 ? DIARY_INDEX[idx.value + 1] : null,
 )
 </script>
 
@@ -76,7 +86,7 @@ const older = computed(() =>
         {{ entry.closing }}
       </p>
     </article>
-    <p v-else class="squircle-card px-5 py-10 text-center text-sm text-[var(--color-secondary)]">
+    <p v-else-if="loaded" class="squircle-card px-5 py-10 text-center text-sm text-[var(--color-secondary)]">
       这篇散步没找到，<RouterLink to="/diary" class="text-[var(--color-brand)]">回日记列表</RouterLink>看看。
     </p>
 

@@ -280,7 +280,7 @@ export const BLOGGERS_DATA: BloggerItem[] = [
     id: 'lvyneko',
     name: 'lvyneko',
     url: 'https://lvyovo-wiki.tech',
-    avatar: '/media/images/avatar.jpg',
+    avatar: '/media/v2/images/avatar.jpg',
     rating: 5,
     bio: '本站 Bento 风格灵感来源！AI / Rust / Agent Infra 硬核笔记与清爽视觉设计。',
     tag: 'Inspiration',

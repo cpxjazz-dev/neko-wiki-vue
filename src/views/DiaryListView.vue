@@ -2,19 +2,19 @@
 import { Footprints, MapPin } from 'lucide-vue-next'
 import { computed } from 'vue'
 import FloatingPillNav from '@/components/FloatingPillNav.vue'
-import { DIARY_ENTRIES } from '@/data/diary'
+import { DIARY_INDEX } from '@/data/diary'
 
 const groups = computed(() => {
-  const map: Record<string, typeof DIARY_ENTRIES> = {}
-  for (const e of DIARY_ENTRIES) {
+  const map: Record<string, typeof DIARY_INDEX> = {}
+  for (const e of DIARY_INDEX) {
     const key = `${e.date.slice(0, 4)}年${Number(e.date.slice(5, 7))}月`
     ;(map[key] ??= []).push(e)
   }
   return Object.entries(map).map(([title, items]) => ({ title, items }))
 })
 
-function cover(e: (typeof DIARY_ENTRIES)[number]) {
-  return e.stops.find((s) => s.img)?.img ?? null
+function cover(e: (typeof DIARY_INDEX)[number]) {
+  return e.cover
 }
 </script>
 
@@ -31,7 +31,7 @@ function cover(e: (typeof DIARY_ENTRIES)[number]) {
       <div>
         <h1 class="text-2xl font-bold text-[var(--color-primary)]">散步日记</h1>
         <p class="text-sm text-[var(--color-secondary)]">
-          共 {{ DIARY_ENTRIES.length }} 次散步 · 风景优先，慢慢走
+          共 {{ DIARY_INDEX.length }} 次散步 · 风景优先，慢慢走
         </p>
       </div>
     </header>
@@ -69,7 +69,7 @@ function cover(e: (typeof DIARY_ENTRIES)[number]) {
             <p class="mt-1 flex items-center gap-1 truncate text-xs text-[var(--color-secondary)]">
               <MapPin class="h-3 w-3 shrink-0" />
               {{ e.en || e.chips.join(' · ') }}
-              <span class="shrink-0">· {{ e.stops.length }} 站</span>
+              <span class="shrink-0">· {{ e.stopCount }} 站</span>
             </p>
           </div>
         </RouterLink>

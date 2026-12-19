@@ -1,0 +1,362 @@
+[
+ {
+  "slug": "otaru",
+  "date": "2026-12-19",
+  "place": "日本小樽冬日运河",
+  "en": "Otaru · 日本 Japan",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/otaru.jpg"
+ },
+ {
+  "slug": "prague",
+  "date": "2026-12-16",
+  "place": "捷克布拉格老城圣诞市集",
+  "en": "Prague · 捷克 Czechia",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/prague.jpg"
+ },
+ {
+  "slug": "colmar",
+  "date": "2026-12-13",
+  "place": "法国科尔马老城",
+  "en": "Colmar · 法国",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/colmar.jpg"
+ },
+ {
+  "slug": "tekapo",
+  "date": "2026-12-12",
+  "place": "特卡波湖",
+  "en": "Lake Tekapo · 新西兰",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/tekapo.jpg"
+ },
+ {
+  "slug": "bled",
+  "date": "2026-12-10",
+  "place": "布莱德湖",
+  "en": "Lake Bled · Slovenia",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/bled.jpg"
+ },
+ {
+  "slug": "plitvice",
+  "date": "2026-12-09",
+  "place": "克罗地亚十六湖国家公园",
+  "en": "Plitvice Lakes National Park · Croatia",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/plitvice.jpg"
+ },
+ {
+  "slug": "golden-circle",
+  "date": "2026-12-08",
+  "place": "冰岛黄金圈",
+  "en": "Golden Circle · Iceland",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/golden-circle.jpg"
+ },
+ {
+  "slug": "cinque-terre",
+  "date": "2026-12-06",
+  "place": "五渔村",
+  "en": "Cinque Terre · Italy",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 8,
+  "cover": "/media/diary-thumb/cinque-terre.jpg"
+ },
+ {
+  "slug": "lauterbrunnen",
+  "date": "2026-12-06",
+  "place": "劳特布伦嫩",
+  "en": "Lauterbrunnen · Switzerland",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 7,
+  "cover": "/media/diary-thumb/lauterbrunnen.jpg"
+ },
+ {
+  "slug": "cappadocia",
+  "date": "2026-12-06",
+  "place": "卡帕多奇亚",
+  "en": "Cappadocia · Türkiye",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 9,
+  "cover": "/media/diary-thumb/cappadocia.jpg"
+ },
+ {
+  "slug": "hallstatt",
+  "date": "2026-12-06",
+  "place": "哈尔施塔特",
+  "en": "Hallstatt · Austria",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 8,
+  "cover": "/media/diary-thumb/hallstatt.jpg"
+ },
+ {
+  "slug": "geirangerfjord",
+  "date": "2026-12-06",
+  "place": "盖朗厄尔峡湾",
+  "en": "Geirangerfjord · Norway",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 7,
+  "cover": "/media/diary-thumb/geirangerfjord.jpg"
+ },
+ {
+  "slug": "victoria-falls",
+  "date": "2026-12-03",
+  "place": "维多利亚瀑布",
+  "en": "Victoria Falls · Zambia / Zimbabwe",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 7,
+  "cover": "/media/diary-thumb/victoria-falls.jpg"
+ },
+ {
+  "slug": "edinburgh",
+  "date": "2026-11-29",
+  "place": "爱丁堡",
+  "en": "Edinburgh · Scotland",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 7,
+  "cover": "/media/diary-thumb/edinburgh.jpg"
+ },
+ {
+  "slug": "south-carolina",
+  "date": "2026-11-28",
+  "place": "南卡罗来纳",
+  "en": "South Carolina · USA",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 9,
+  "cover": "/media/diary-thumb/south-carolina.jpg"
+ },
+ {
+  "slug": "san-francisco",
+  "date": "2026-11-28",
+  "place": "旧金山",
+  "en": "San Francisco · USA",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/san-francisco.jpg"
+ },
+ {
+  "slug": "barcelona",
+  "date": "2026-11-27",
+  "place": "巴塞罗那",
+  "en": "Barcelona · Spain",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 9,
+  "cover": "/media/diary-thumb/barcelona.jpg"
+ },
+ {
+  "slug": "amsterdam",
+  "date": "2026-11-27",
+  "place": "阿姆斯特丹",
+  "en": "Amsterdam · Netherlands",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/amsterdam.jpg"
+ },
+ {
+  "slug": "rome",
+  "date": "2026-11-26",
+  "place": "意大利罗马",
+  "en": "Rome · Italy",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/rome.jpg"
+ },
+ {
+  "slug": "british-museum",
+  "date": "2026-11-25",
+  "place": "伦敦大英博物馆",
+  "en": "The British Museum · London",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/british-museum.jpg"
+ },
+ {
+  "slug": "central-park",
+  "date": "2026-11-24",
+  "place": "纽约中央公园",
+  "en": "Central Park · New York",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/central-park.jpg"
+ },
+ {
+  "slug": "westminster",
+  "date": "2026-11-22",
+  "place": "伦敦威斯敏斯特·大本钟",
+  "en": "Westminster · Big Ben",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/westminster.jpg"
+ },
+ {
+  "slug": "tower-bridge",
+  "date": "2026-11-22",
+  "place": "伦敦塔桥",
+  "en": "Tower Bridge",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/tower-bridge.jpg"
+ },
+ {
+  "slug": "buckingham",
+  "date": "2026-11-22",
+  "place": "伦敦白金汉宫",
+  "en": "Buckingham Palace",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/buckingham.jpg"
+ },
+ {
+  "slug": "hyde-park",
+  "date": "2026-11-22",
+  "place": "伦敦海德公园",
+  "en": "Hyde Park",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/hyde-park.jpg"
+ },
+ {
+  "slug": "south-bank",
+  "date": "2026-11-22",
+  "place": "伦敦泰晤士河南岸",
+  "en": "South Bank · River Thames",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/south-bank.jpg"
+ },
+ {
+  "slug": "asakusa",
+  "date": "2026-11-21",
+  "place": "东京浅草寺",
+  "en": "Senso-ji · Asakusa",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/asakusa.jpg"
+ },
+ {
+  "slug": "gyoen",
+  "date": "2026-11-19",
+  "place": "东京新宿御苑",
+  "en": "Shinjuku Gyoen",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 10,
+  "cover": "/media/diary-thumb/gyoen.jpg"
+ },
+ {
+  "slug": "gardens",
+  "date": "2026-11-19",
+  "place": "新加坡滨海湾花园",
+  "en": "Gardens by the Bay",
+  "chips": [
+   "—",
+   "心情：开心"
+  ],
+  "stopCount": 6,
+  "cover": "/media/diary-thumb/gardens.jpg"
+ },
+ {
+  "slug": "singapore-botanic-gardens",
+  "date": "2026-11-17",
+  "place": "新加坡植物园",
+  "en": "",
+  "chips": [
+   "☁️ 多云转晴",
+   "心情：慢悠悠"
+  ],
+  "stopCount": 6,
+  "cover": null
+ }
+]

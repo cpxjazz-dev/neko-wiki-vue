@@ -8,7 +8,7 @@ export const DEFAULT_ARTICLES: BlogPost[] = [
     summary: '基于 esp-hal 与 embassy-executor，在无 std 环境下跑通异步 I2C 采集与 MQTT 上报。',
     tags: ['Rust', 'ESP32', 'Embedded'],
     category: 'Rust & 嵌入式',
-    cover: '/media/images/covers/esp32-rust.jpg',
+    cover: '/media/v2/images/covers/esp32-rust.jpg',
     likes: 1842,
     content: `在嵌入式开发里用上 Rust 的 \`async/await\` 是一件很幸福的事。相比传统 FreeRTOS 多任务切栈开销，\`Embassy\` 通过编译期状态机把多路外设轮询、Wi-Fi 保活与传感器采样塞进极小的 RAM 预算里。
 
@@ -99,7 +99,7 @@ async fn main(spawner: Spawner) {
     summary: '用 Go + Goroutine Worker Pool 承接上百个 ESP32 节点的传感器遥测流，避免慢写入拖垮订阅端。',
     tags: ['Go', 'MQTT', 'IoT'],
     category: 'Go & 后端',
-    cover: '/media/images/covers/go-python.jpg',
+    cover: '/media/v2/images/covers/go-python.jpg',
     likes: 1294,
     content: `家里和实验室的 ESP32 节点越来越多之后，直接让单片机直连数据库显然不现实。最稳妥的架构是在树莓派或小主机上跑一个 Go 写的 MQTT 消费网关，负责协议校验、批量聚合与本地缓冲。
 
@@ -197,7 +197,7 @@ func (w *BatchWriter) Run(ctx context.Context) {
     summary: '用 FastAPI + SHA256 校验写一个零依赖局域网 OTA Server，让床头的 ESP32 不用再插数据线。',
     tags: ['Python', 'ESP32', 'MicroPython'],
     category: 'Python & 工具',
-    cover: '/media/images/covers/go-python.jpg',
+    cover: '/media/v2/images/covers/go-python.jpg',
     likes: 965,
     content: `每次改两行 Python 控制逻辑就要把粘在墙上的 ESP32 抠下来插 Type-C 线，实在太折磨人了。利用 Python 快速搭一个局域网版本清单服务，设备开机检查 SHA256 差异后自动拉取最新脚本重启，开发体验瞬间起飞。
 
@@ -260,7 +260,7 @@ def check_ota(device_name: str):
     summary: '保留 Python 画图与交互的灵活性，把高频串口帧解析和 CRC16 校验下沉到 Rust 原生扩展。',
     tags: ['Rust', 'Python', 'PyO3'],
     category: 'Rust & 嵌入式',
-    cover: '/media/images/covers/esp32-rust.jpg',
+    cover: '/media/v2/images/covers/esp32-rust.jpg',
     likes: 1120,
     content: `在做电机控制和 IMU 姿态解算调试时，ESP32 以 921600 波特率连续吐出二进制遥测帧。纯 Python \`struct.unpack\` 循环解析一分钟几百万字节的录波文件时，界面很容易卡顿掉帧。
 
@@ -306,7 +306,7 @@ fn serial_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     summary: '给桌面搭一个带呼吸灯效和天气同步的 ESP32 迷你摆件，顺便记录 SPI DMA 踩坑。',
     tags: ['ESP32', 'Embedded', 'DIY'],
     category: 'Rust & 嵌入式',
-    cover: '/media/images/covers/esp32-rust.jpg',
+    cover: '/media/v2/images/covers/esp32-rust.jpg',
     likes: 1508,
     content: `一直想在显示器下面放一个像小电视一样能显示当前时间、番茄钟状态和随机颜文字表情的小摆件。手头正好有一块 **ESP32-C3 SuperMini** 和一块 **ST7789 240x280** 彩屏。
 
@@ -325,7 +325,7 @@ fn serial_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     summary: '在 512MB 内存的小型 ARM 开发板上同时部署 Go 与 Rust HTTP/WS 服务的真实对比。',
     tags: ['Go', 'Rust', 'Backend'],
     category: 'Go & 后端',
-    cover: '/media/images/covers/go-python.jpg',
+    cover: '/media/v2/images/covers/go-python.jpg',
     likes: 834,
     content: `最近把家里网关迁移到 512MB 内存的 NanoPi 上时，顺便把同一个 WebSocket 状态转发服务分别用 \`Go (net/http)\` 和 \`Rust (axum)\` 实现了一遍。
 
@@ -347,7 +347,7 @@ fn serial_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     summary: '整理了这两年焊板子和调驱动时遇到频率最高的五个硬件玄学问题与排查顺序。',
     tags: ['Embedded', 'ESP32', 'Debug'],
     category: '随笔总结',
-    cover: '/media/images/covers/esp32-rust.jpg',
+    cover: '/media/v2/images/covers/esp32-rust.jpg',
     likes: 1673,
     content: `嵌入式调试最怕遇到「昨天还好好的，今天一上电就无限重启」或者「偶尔 I2C 读出全 0xFF」。这里把我的固定排查清单记下来：
 
@@ -371,7 +371,7 @@ fn serial_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     summary: '分享我的嵌入式 + 全栈日常开发工具链，以及为什么把个人 Wiki 迁移到 Vue + Cloudflare。',
     tags: ['Tools', 'Cloudflare', 'Life'],
     category: '随笔总结',
-    cover: '/media/images/wall-art.jpg',
+    cover: '/media/v2/images/wall-art.jpg',
     likes: 2045,
     content: `新的一年把桌面重新收拾了一遍，尽量保持干净、顺手、低噪音。
 
