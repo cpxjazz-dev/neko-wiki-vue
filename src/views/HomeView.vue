@@ -78,7 +78,7 @@ async function handleSocialClick(item: SocialLinkItem) {
 </script>
 
 <template>
-  <main class="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-10 lg:py-6">
+  <main class="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 pt-16 pb-10 sm:pt-20 lg:py-6">
     <!-- Drag Layout Mode Banner -->
     <div
       v-if="isDragLayoutMode"

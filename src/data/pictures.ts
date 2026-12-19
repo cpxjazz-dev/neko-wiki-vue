@@ -7,6 +7,30 @@ export interface PictureEntry {
 
 export const DEFAULT_PICTURES: PictureEntry[] = [
   {
+    id: 'pic-windowsill-nap',
+    url: '/media/v2/images/pictures/windowsill-nap.jpg',
+    description: '窗台午睡的小三花，旁边是热茶和一块 ESP32 板子，窗外樱花落在湖面上 🌸',
+    uploadedAt: '2026-12-19T15:00:00Z',
+  },
+  {
+    id: 'pic-coding-cat',
+    url: '/media/v2/images/pictures/coding-cat.jpg',
+    description: '戴耳机写代码的白猫，黑胶在转，咖啡拉花还没凉 🎧',
+    uploadedAt: '2026-12-19T15:00:00Z',
+  },
+  {
+    id: 'pic-sakura-picnic',
+    url: '/media/v2/images/pictures/sakura-picnic.jpg',
+    description: '樱花树下野餐的两只小猫，饭团和热茶都备齐了 🍙',
+    uploadedAt: '2026-12-19T15:00:00Z',
+  },
+  {
+    id: 'pic-book-fort',
+    url: '/media/v2/images/pictures/book-fort.jpg',
+    description: '雨夜躲进书本小屋睡觉，纸灯笼和热可可守在旁边 📚',
+    uploadedAt: '2026-12-19T15:00:00Z',
+  },
+  {
     id: 'pic-wall-art',
     url: '/media/v2/images/wall-art.jpg',
     description: '桌面手账拍立得：ESP32、热茶与打盹的小三花 🐾',

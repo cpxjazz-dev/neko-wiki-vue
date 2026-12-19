@@ -137,9 +137,10 @@ function resetPositions() {
 
 function getCardSize(pic: PictureEntry) {
   const nat = naturalSizes.value[pic.id]
-  if (!nat) return { w: 210, h: 210 }
+  const baseW = isMobile.value ? Math.min(160, Math.round(viewportW.value * 0.44)) : 210
+  if (!nat) return { w: baseW, h: baseW }
   const ratio = Math.min(Math.max(nat.w / nat.h, 0.6667), 1.5)
-  return { w: 210, h: Math.round(210 / ratio) }
+  return { w: baseW, h: Math.round(baseW / ratio) }
 }
 
 function getZoomSize(pic: PictureEntry) {
@@ -397,9 +398,9 @@ onBeforeUnmount(() => {
   <main class="relative z-10 h-screen w-screen overflow-hidden select-none">
     <!-- Subtle hint pill at bottom -->
     <div
-      class="squircle-card pointer-events-none fixed bottom-5 left-1/2 z-30 -translate-x-1/2 rounded-full! px-4 py-1.5 text-xs text-[var(--color-secondary)]"
+      class="squircle-card pointer-events-none fixed bottom-5 left-1/2 z-30 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full! px-4 py-1.5 text-center text-xs whitespace-nowrap text-[var(--color-secondary)]"
     >
-      照片可自由拖拽摆放 · 点击放大查看便签描述
+      拖拽摆放 · 点击放大看便签
     </div>
 
     <!-- Lightbox backdrop -->

@@ -31,12 +31,12 @@ const navItems = [
 <template>
   <nav
     aria-label="主导航"
-    class="squircle-card fixed top-4 left-4 z-40 flex items-center gap-1.5 rounded-full! px-2.5 py-1.5"
+    class="squircle-card fixed top-3 left-3 z-40 flex max-w-[calc(100vw-24px)] items-center gap-0.5 overflow-x-auto rounded-full! px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:top-4 sm:left-4 sm:gap-1.5 sm:px-2.5"
   >
     <RouterLink
       to="/"
       title="返回首页"
-      class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ring-2 ring-white/80 transition hover:scale-105"
+      class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2 ring-white/80 transition hover:scale-105 sm:h-8 sm:w-8"
     >
       <img :src="siteConfig.avatarUrl" alt="avatar" class="h-full w-full object-cover" />
     </RouterLink>
@@ -46,7 +46,7 @@ const navItems = [
       :key="item.to"
       :to="item.to"
       :title="item.label"
-      class="group relative flex h-8 w-8 items-center justify-center rounded-full transition"
+      class="group relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition sm:h-8 sm:w-8"
       :class="
         item.match(route.path)
           ? 'text-white shadow-sm'
