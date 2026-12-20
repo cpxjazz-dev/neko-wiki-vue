@@ -76,20 +76,62 @@ def ensure_media_backend():
     print("created KV namespace", d["result"]["id"])
     return "kv", d["result"]["id"]
 
+MANIFEST = ROOT / ".media-manifest.json"  # key -> sha256 of last uploaded content
+
+def kv_existing_keys(ns_id):
+    keys, cursor = set(), None
+    while True:
+        q = "?limit=1000" + (f"&cursor={urllib.parse.quote(cursor)}" if cursor else "")
+        s, d = req("GET", f"/accounts/{ACCOUNT}/storage/kv/namespaces/{ns_id}/keys{q}")
+        assert s == 200, d
+        keys.update(k["name"] for k in d["result"])
+        cursor = (d.get("result_info") or {}).get("cursor")
+        if not cursor:
+            return keys
+
 def upload_media(backend, ns_id, media_dir):
+    """Incremental for KV: free tier allows only 1000 writes/day account-wide,
+    and the health monitor already spends ~288/day, so re-uploading all ~283
+    objects on every deploy risks 429s. Upload only keys missing from KV or
+    whose sha256 differs from .media-manifest.json (seeded from the last
+    known-good sync). FORCE_MEDIA=1 re-uploads everything; MEDIA_DRY_RUN=1
+    only prints the diff. R2 has no daily write cap, so it stays full."""
     files = sorted(p for p in pathlib.Path(media_dir).rglob("*") if p.is_file())
-    print(f"uploading {len(files)} media objects via {backend}")
-    for i, p in enumerate(files, 1):
+    manifest = {}
+    if MANIFEST.is_file():
+        manifest = json.loads(MANIFEST.read_text())
+    existing = kv_existing_keys(ns_id) if backend == "kv" else set()
+    force = bool(os.environ.get("FORCE_MEDIA"))
+    dry = bool(os.environ.get("MEDIA_DRY_RUN"))
+    todo = []
+    for p in files:
         key = p.relative_to(media_dir).as_posix()
         data = p.read_bytes()
-        ctype = mimetypes.guess_type(key)[0] or "application/octet-stream"
-        if backend == "r2":
-            path = f"/accounts/{ACCOUNT}/r2/buckets/{BUCKET}/objects/{urllib.parse.quote(key)}"
-        else:
-            path = f"/accounts/{ACCOUNT}/storage/kv/namespaces/{ns_id}/values/{urllib.parse.quote(key, safe='')}"
-        s, d = req("PUT", path, data, ctype)
-        assert s in (200, 201), (key, s, d)
-        if i % 50 == 0 or i == len(files): print(f"  {i}/{len(files)}")
+        digest = hashlib.sha256(data).hexdigest()
+        if backend == "kv" and not force and key in existing \
+                and manifest.get(key) in (None, digest):
+            manifest[key] = digest  # already in KV; adopt hash into manifest
+            continue
+        todo.append((key, data, digest))
+    print(f"media via {backend}: {len(files)} objects, {len(todo)} to upload"
+          f"{' (dry run)' if dry else ''}")
+    try:
+        for i, (key, data, digest) in enumerate(todo, 1):
+            ctype = mimetypes.guess_type(key)[0] or "application/octet-stream"
+            if backend == "r2":
+                path = f"/accounts/{ACCOUNT}/r2/buckets/{BUCKET}/objects/{urllib.parse.quote(key)}"
+            else:
+                path = f"/accounts/{ACCOUNT}/storage/kv/namespaces/{ns_id}/values/{urllib.parse.quote(key, safe='')}"
+            if dry:
+                print(f"  would upload {key}")
+                continue
+            s, d = req("PUT", path, data, ctype)
+            assert s in (200, 201), (key, s, d)
+            manifest[key] = digest
+            if i % 50 == 0 or i == len(todo): print(f"  {i}/{len(todo)}")
+    finally:
+        if backend == "kv" and not dry:
+            MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True))
 
 def upload_assets():
     dist = ROOT / "dist"

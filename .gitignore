@@ -6,3 +6,4 @@ dist/
 *.tsbuildinfo
 
 .media-staging/
+.media-manifest.json
