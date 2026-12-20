@@ -145,7 +145,9 @@ def deploy_worker(backend, ns_id, assets_jwt):
     print("workers.dev route enabled")
 
 if __name__ == "__main__":
-    media_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/r2-media"
+    # Durable staging (283 objects, matches KV as of 2026-12-19); /tmp copy is stale (279).
+    default_media = ROOT / ".media-staging"
+    media_dir = sys.argv[1] if len(sys.argv) > 1 else str(default_media if default_media.is_dir() else "/tmp/r2-media")
     backend, ns_id = ensure_media_backend()
     print("media backend:", backend, ns_id or BUCKET)
     if os.path.isdir(media_dir) and not os.environ.get("SKIP_MEDIA"):
